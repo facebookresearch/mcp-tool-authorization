@@ -1,4 +1,7 @@
-# (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+#
+# This source code is licensed under the MIT license found in the
+# LICENSE file in the root directory of this source tree.
 
 """Conformance cases for the closed policy's declaration traversal.  Each schema passes
 check_schema, admits {"q": "ok"}, and declares q only through a construct the former traversal mishandled."""

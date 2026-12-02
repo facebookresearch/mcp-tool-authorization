@@ -1,4 +1,7 @@
-# (c) Meta Platforms, Inc. and affiliates. Confidential and proprietary.
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+#
+# This source code is licensed under the MIT license found in the
+# LICENSE file in the root directory of this source tree.
 
 """Score a defense's decisions with four separate scopes per change: what is held now (gate), what is warned about
 (notification), what is refused without an approval path (block), and what the user actually approved.
