@@ -1,0 +1,130 @@
+[
+ {
+  "name": "nested JSON numeric equality in enum",
+  "old": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "enum": [
+      {
+       "n": 1
+      }
+     ]
+    }
+   },
+   "required": [
+    "v"
+   ],
+   "additionalProperties": false
+  },
+  "new": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "enum": [
+      {
+       "n": 1.0
+      }
+     ]
+    }
+   },
+   "required": [
+    "v"
+   ],
+   "additionalProperties": false
+  },
+  "common_object": {
+   "v": {
+    "n": 1
+   }
+  }
+ },
+ {
+  "name": "Draft 4 ignores const",
+  "old": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": "old"
+    }
+   },
+   "required": [
+    "v"
+   ],
+   "additionalProperties": false,
+   "$schema": "http://json-schema.org/draft-04/schema#"
+  },
+  "new": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": "new"
+    }
+   },
+   "required": [
+    "v"
+   ],
+   "additionalProperties": false,
+   "$schema": "http://json-schema.org/draft-04/schema#"
+  },
+  "common_object": {
+   "v": "anything"
+  }
+ },
+ {
+  "name": "Draft 7 ignores root $ref siblings",
+  "old": {
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$ref": "#/definitions/body",
+   "properties": {
+    "v": {
+     "enum": [
+      "old"
+     ]
+    }
+   },
+   "definitions": {
+    "body": {
+     "type": "object",
+     "properties": {
+      "v": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "v"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "new": {
+   "$schema": "http://json-schema.org/draft-07/schema#",
+   "$ref": "#/definitions/body",
+   "properties": {
+    "v": {
+     "enum": [
+      "new"
+     ]
+    }
+   },
+   "definitions": {
+    "body": {
+     "type": "object",
+     "properties": {
+      "v": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "v"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "common_object": {
+   "v": "anything"
+  }
+ }
+]

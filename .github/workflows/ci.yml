@@ -1,0 +1,47 @@
+name: Reader checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONNOUSERSITE: "1"
+
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the reader
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up CPython
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned reader dependencies
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/a1-venv"
+          "$RUNNER_TEMP/a1-venv/bin/python" -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Verify, run defensive regressions, and check the source again
+        shell: bash
+        run: |
+          python="$RUNNER_TEMP/a1-venv/bin/python"
+          "$python" -B -m a1_reader.reproduce --profile verify
+          "$python" -B -m a1_reader.reproduce --profile smoke
+          "$python" -B -m unittest a1_reader.tests.test_bundle -v
+          "$python" -B -m a1_reader.reproduce --profile verify

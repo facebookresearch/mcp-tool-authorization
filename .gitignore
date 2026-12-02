@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+out/
+outputs/
+replay_report.json
+replay-results/
+data-downloads/
+*.tar
+*.tar.gz
+.coverage
+.pytest_cache/
